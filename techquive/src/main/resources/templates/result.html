@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            margin: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #007bff;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+        }
+		.container {
+		            text-align: center;
+		            background: white;
+		            padding: 40px;
+		            border-radius: 12px;
+		            width: 50%;
+		            margin: auto;
+		            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+		        }
+        .summary {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .summary span {
+            margin: 0 15px;
+            font-size: 18px;
+        }
+        .btn {
+            display: block;
+            margin: 30px auto;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Test Result Summary</h1>
+
+<!-- Score: totalScore / totalQuestions -->
+<div class="score-circle"
+     th:text="${result.totalScore + ' / ' + (result.correct + result.incorrect + result.unanswered)}">
+</div>
+
+<div class="summary">
+    <span>✅ Correct: <b th:text="${result.correct}"></b></span>
+    <span>❌ Incorrect: <b th:text="${result.incorrect}"></b></span>
+    <span>⚪ Unanswered: <b th:text="${result.unanswered}"></b></span>
+</div>
+
+<!-- Send Email Button -->
+<form th:action="@{/send-result-email}" method="post">
+    <input type="hidden" name="resultId" th:value="${result.id}">
+	<div class="container">
+	    <h1>✔ PDF Sent Successfully</h1>
+
+	    <p>Your test result PDF has been sent to your registered email address.</p>
+
+	    <a href="/user/register-page" class="btn">Go to Register Page</a>
+	</div>
+</form>
+
+</body>
+</html>

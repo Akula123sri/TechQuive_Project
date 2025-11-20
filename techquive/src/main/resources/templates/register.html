@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>TechQuive | Register</title>
+</head>
+<body>
+  <h2>Register for TechQuive</h2>
+  <form th:action="@{/user/register}" method="post">
+    <label>Username:</label>
+    <input type="text" name="username" required /><br/>
+    <label>Email:</label>
+    <input type="email" name="email" required /><br/>
+   <br/>
+    <button type="submit">Register</button>
+  </form>
+
+  <p><a th:href="@{/user/login-page}">Already have an account? Login</a></p>
+</body>
+</html>

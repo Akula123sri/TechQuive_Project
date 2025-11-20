@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Test - TechQuive</title>
+</head>
+<body>
+<h2>Online Test</h2>
+
+<form th:action="@{/test/submit}" method="post">
+    <input type="hidden" name="username" th:value="${username}" />
+    <input type="hidden" name="techId" th:value="${techId}" />
+
+    <div th:each="q, iterStat : ${questions}">
+        <p><b>Q[[${iterStat.count}]]:</b> <span th:text="${q.questionText}"></span></p>
+
+		<label>
+		    <input type="radio" th:name="'q_' + ${q.id}" value="A" />
+		    <span th:text="${q.optionA}"></span>
+		</label><br/>
+
+		<label>
+		    <input type="radio" th:name="'q_' + ${q.id}" value="B" />
+		    <span th:text="${q.optionB}"></span>
+		</label><br/>
+
+		<label>
+		    <input type="radio" th:name="'q_' + ${q.id}" value="C" />
+		    <span th:text="${q.optionC}"></span>
+		</label><br/>
+
+		<label>
+		    <input type="radio" th:name="'q_' + ${q.id}" value="D" />
+		    <span th:text="${q.optionD}"></span>
+		</label><br/>
+
+        <hr/>
+    </div>
+
+    <button type="submit">Submit Test</button>
+</form>
+
+</body>
+</html>
